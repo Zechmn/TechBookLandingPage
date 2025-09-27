@@ -178,6 +178,9 @@ function openModal(planName) {
     const modalTitle = document.getElementById('modalTitle');
     const planInput = document.getElementById('plan');
     
+    // Store the element that triggered the modal for focus return
+    modal.dataset.returnFocus = document.activeElement.id || 'body';
+    
     // Set modal title and plan based on the selected plan
     const planData = {
         'starter': { title: 'Subscribe to Starter Plan', plan: 'Starter - $19/month' },
@@ -190,9 +193,15 @@ function openModal(planName) {
     if (modalTitle) modalTitle.textContent = data.title;
     if (planInput) planInput.value = data.plan;
     
-    // Show modal
+    // Show modal with proper accessibility
     modal.removeAttribute('hidden');
     modal.setAttribute('aria-hidden', 'false');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'modalTitle');
+    
+    // Set up focus trap
+    setupFocusTrap(modal);
     
     // Focus on first input
     const firstInput = modal.querySelector('input[type="text"]');
@@ -210,15 +219,75 @@ function openModal(planName) {
 function closeModal() {
     if (!modal) return;
     
+    // Hide modal
     modal.setAttribute('hidden', 'true');
     modal.setAttribute('aria-hidden', 'true');
+    modal.removeAttribute('role');
+    modal.removeAttribute('aria-modal');
+    modal.removeAttribute('aria-labelledby');
+    
+    // Remove focus trap
+    removeFocusTrap(modal);
+    
+    // Restore focus to the element that opened the modal
+    const returnFocusId = modal.dataset.returnFocus;
+    if (returnFocusId && returnFocusId !== 'body') {
+        const returnElement = document.getElementById(returnFocusId);
+        if (returnElement) {
+            returnElement.focus();
+        }
+    }
     
     // Restore body scroll
     document.body.style.overflow = '';
     
-    // Reset form
+    // Reset form and clear any validation errors
     if (subscriptionForm) {
         subscriptionForm.reset();
+        clearAllFormErrors();
+    }
+}
+
+/**
+ * Set up focus trap for modal accessibility
+ * @param {HTMLElement} element - The modal element
+ */
+function setupFocusTrap(element) {
+    const focusableElements = element.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    
+    const firstFocusableElement = focusableElements[0];
+    const lastFocusableElement = focusableElements[focusableElements.length - 1];
+    
+    function handleKeyDown(e) {
+        if (e.key === 'Tab') {
+            if (e.shiftKey) {
+                if (document.activeElement === firstFocusableElement) {
+                    lastFocusableElement.focus();
+                    e.preventDefault();
+                }
+            } else {
+                if (document.activeElement === lastFocusableElement) {
+                    firstFocusableElement.focus();
+                    e.preventDefault();
+                }
+            }
+        }
+    }
+    
+    element.addEventListener('keydown', handleKeyDown);
+    element.focusTrapHandler = handleKeyDown;
+}
+
+/**
+ * Remove focus trap from modal
+ * @param {HTMLElement} element - The modal element
+ */
+function removeFocusTrap(element) {
+    if (element.focusTrapHandler) {
+        element.removeEventListener('keydown', element.focusTrapHandler);
+        delete element.focusTrapHandler;
     }
 }
 
@@ -331,15 +400,21 @@ function showFieldError(fieldName, message) {
     // Remove existing error
     clearFieldError(fieldName);
     
-    // Add error styling
+    // Create unique error ID
+    const errorId = `${fieldName}-error`;
+    
+    // Add error styling and accessibility attributes
     field.classList.add('error');
     field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', errorId);
     
     // Create error message element
     const errorElement = document.createElement('span');
+    errorElement.id = errorId;
     errorElement.className = 'field-error';
     errorElement.textContent = message;
     errorElement.setAttribute('role', 'alert');
+    errorElement.setAttribute('aria-live', 'polite');
     
     // Insert error message after field
     field.parentNode.appendChild(errorElement);
@@ -355,11 +430,22 @@ function clearFieldError(fieldName) {
     
     field.classList.remove('error');
     field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
     
     const errorElement = field.parentNode.querySelector('.field-error');
     if (errorElement) {
         errorElement.remove();
     }
+}
+
+/**
+ * Clear all form validation errors
+ */
+function clearAllFormErrors() {
+    const fields = subscriptionForm.querySelectorAll('input[required]');
+    fields.forEach(field => {
+        clearFieldError(field.name);
+    });
 }
 
 /**
