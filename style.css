@@ -1,3 +1,71 @@
+/* Font Declarations */
+@font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/Inter-VariableFont_opsz,wght_1758936788045.ttf') format('truetype-variations');
+    font-weight: 100 900;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/Inter-Italic-VariableFont_opsz,wght_1758936788045.ttf') format('truetype-variations');
+    font-weight: 100 900;
+    font-optical-sizing: auto;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter Fallback';
+    src: url('assets/fonts/Inter_18pt-Regular_1758936788045.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter Fallback';
+    src: url('assets/fonts/Inter_18pt-SemiBold_1758936788045.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Martian Mono';
+    src: url('assets/fonts/MartianMono-VariableFont_wdth,wght_1758936788045.ttf') format('truetype-variations');
+    font-weight: 100 800;
+    font-stretch: 75% 112.5%;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Martian Mono Fallback';
+    src: url('assets/fonts/MartianMono-Regular_1758936788045.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Martian Mono Fallback';
+    src: url('assets/fonts/MartianMono-SemiBold_1758936788045.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Martian Mono Fallback';
+    src: url('assets/fonts/MartianMono-Bold_1758936788045.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* CSS Custom Properties */
 :root {
     --color-primary: #2563EB;
@@ -7,7 +75,8 @@
     --color-accent: #10B981;
     --color-border: #E2E8F0;
     
-    --font-family: Arial, Helvetica, sans-serif;
+    --font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-family-mono: 'Martian Mono', 'Martian Mono Fallback', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
     --font-size-base: 16px;
     --grid-unit: 8px;
     --border-radius: 8px;
@@ -152,6 +221,21 @@ p {
 
 .brand-icon {
     font-size: 1.5rem;
+}
+
+/* Enhanced Typography with Inter font features */
+.hero-title,
+.feature-title,
+.journey-title,
+.pricing-title,
+.cta-title {
+    font-feature-settings: 'ss01' 1, 'cv05' 1;
+    font-variation-settings: 'opsz' 32;
+}
+
+body {
+    font-feature-settings: 'kern' 1, 'liga' 1, 'clig' 1;
+    font-variation-settings: 'opsz' 16;
 }
 
 .nav-menu {
@@ -355,8 +439,10 @@ p {
     background-color: var(--color-primary);
     color: white;
     border-radius: 50%;
+    font-family: var(--font-family-mono);
     font-size: 1.25rem;
     font-weight: 700;
+    font-feature-settings: 'tnum' 1;
 }
 
 .step-title {
@@ -431,9 +517,11 @@ p {
 }
 
 .price {
+    font-family: var(--font-family-mono);
     font-size: 3rem;
     font-weight: 700;
     color: var(--color-primary);
+    font-feature-settings: 'tnum' 1;
 }
 
 .period {
