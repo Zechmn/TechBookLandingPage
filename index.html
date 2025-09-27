@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join the ultimate tech book club - curated recommendations, vibrant discussions, and level up your skills one chapter at a time.">
+    <title>Tech Book Club - Join the Ultimate Tech Reading Community</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="nav" aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <span class="brand-icon">📖</span>
+                    <span class="brand-text">Tech Book Club</span>
+                </div>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                <ul class="nav-menu" role="list">
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#journey" class="nav-link">Journey</a></li>
+                    <li><a href="#pricing" class="nav-link">Membership</a></li>
+                    <li><a href="#testimonial" class="nav-link">Reviews</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Join the ultimate tech book club</h1>
+                    <p class="hero-description">
+                        Turn your reading time into learning time with fellow tech enthusiasts. 
+                        Get curated recommendations, join vibrant discussions, and level up your 
+                        skills one chapter at a time.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="scrollToSection('pricing')">Review membership options</button>
+                        <div class="hero-stats">
+                            <div class="avatars">
+                                <img src="assets/images/avatars.webp" alt="Member avatars" class="avatar-group">
+                            </div>
+                            <p class="stats-text">200+ developers joined already</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <picture>
+                        <source media="(min-width: 1024px)" srcset="assets/images/image-hero-desktop_1758935634466.webp">
+                        <source media="(min-width: 768px)" srcset="assets/images/image-hero-tablet_1758935634466.webp">
+                        <img src="assets/images/image-hero-mobile_1758935634466.webp" alt="Tech professionals reading and discussing books in a modern setting" class="hero-img">
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="feature-item">
+                    <div class="feature-content">
+                        <h2 class="feature-title">Read together, grow together</h2>
+                        <ul class="feature-list" role="list">
+                            <li class="feature-point">
+                                <span class="check-icon" aria-hidden="true">✓</span>
+                                Monthly curated tech reads selected by industry experts
+                            </li>
+                            <li class="feature-point">
+                                <span class="check-icon" aria-hidden="true">✓</span>
+                                Virtual and in-person meetups for deep-dive discussions
+                            </li>
+                            <li class="feature-point">
+                                <span class="check-icon" aria-hidden="true">✓</span>
+                                Early access to new tech book releases
+                            </li>
+                            <li class="feature-point">
+                                <span class="check-icon" aria-hidden="true">✓</span>
+                                Author Q&A sessions with tech thought leaders
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="feature-image">
+                        <picture>
+                            <source media="(min-width: 1024px)" srcset="assets/images/image-read-together-desktop_1758935634466.webp">
+                            <source media="(min-width: 768px)" srcset="assets/images/image-read-together-tablet_1758935634466.webp">
+                            <img src="assets/images/image-read-together-mobile_1758935634466.webp" alt="Group of people reading books together in a cozy library setting" class="feature-img">
+                        </picture>
+                    </div>
+                </div>
+
+                <div class="feature-item reverse">
+                    <div class="feature-content">
+                        <h2 class="feature-title">Not your average book club</h2>
+                        <p class="feature-description">
+                            Connect with a community that speaks your language - from Python to TypeScript and 
+                            everything in between. Our discussions blend technical depth with practical applications.
+                        </p>
+                    </div>
+                    <div class="feature-image">
+                        <picture>
+                            <source media="(min-width: 1024px)" srcset="assets/images/image-not-average-desktop_1758935634466.webp">
+                            <source media="(min-width: 768px)" srcset="assets/images/image-not-average-tablet_1758935634466.webp">
+                            <img src="assets/images/image-not-average-mobile_1758935634466.webp" alt="Diverse group of tech professionals engaged in animated discussion" class="feature-img">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Section -->
+        <section class="journey" id="journey">
+            <div class="container">
+                <h2 class="journey-title">Your tech reading journey</h2>
+                <div class="journey-steps">
+                    <div class="step">
+                        <div class="step-number" aria-hidden="true">1</div>
+                        <h3 class="step-title">Choose your membership tier</h3>
+                    </div>
+                    <div class="step">
+                        <div class="step-number" aria-hidden="true">2</div>
+                        <h3 class="step-title">Get your monthly book selection</h3>
+                    </div>
+                    <div class="step">
+                        <div class="step-number" aria-hidden="true">3</div>
+                        <h3 class="step-title">Join our discussion forums</h3>
+                    </div>
+                    <div class="step">
+                        <div class="step-number" aria-hidden="true">4</div>
+                        <h3 class="step-title">Attend exclusive meetups</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing" id="pricing">
+            <div class="container">
+                <h2 class="pricing-title">Membership options</h2>
+                <div class="pricing-cards">
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Starter</h3>
+                            <div class="card-price">
+                                <span class="price">$19</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <ul class="card-features" role="list">
+                                <li class="card-feature">1 book/month</li>
+                                <li class="card-feature">Online forums</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline" onclick="openModal('starter')">Subscribe now</button>
+                        </div>
+                    </div>
+
+                    <div class="pricing-card featured">
+                        <div class="card-header">
+                            <h3 class="card-title">Pro</h3>
+                            <div class="card-price">
+                                <span class="price">$29</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <ul class="card-features" role="list">
+                                <li class="card-feature">2 books/month</li>
+                                <li class="card-feature">Virtual meetups</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary" onclick="openModal('pro')">Subscribe now</button>
+                        </div>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Enterprise</h3>
+                            <div class="card-price">
+                                <span class="price">Custom</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <ul class="card-features" role="list">
+                                <li class="card-feature">Team access</li>
+                                <li class="card-feature">Private sessions</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline" onclick="openModal('enterprise')">Talk to us</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Section -->
+        <section class="testimonial" id="testimonial">
+            <div class="container">
+                <blockquote class="testimonial-quote">
+                    <p class="quote-text">
+                        "This book club transformed my technical reading from a solitary 
+                        activity into an enriching community experience. The discussions 
+                        are gold!"
+                    </p>
+                    <footer class="quote-author">
+                        <cite>Sarah Chen, Software Architect</cite>
+                    </footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Ready to debug your reading list?</h2>
+                    <div class="cta-actions">
+                        <button class="btn btn-primary" onclick="scrollToSection('pricing')">Review membership options</button>
+                        <div class="cta-stats">
+                            <div class="avatars">
+                                <img src="assets/images/avatars.webp" alt="Member avatars" class="avatar-group">
+                            </div>
+                            <p class="stats-text">200+ developers joined already</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">&copy; 2024 - Tech Book Club</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Subscription -->
+    <div class="modal" id="subscriptionModal" role="dialog" aria-labelledby="modalTitle" aria-modal="true" hidden>
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Subscribe to Plan</h2>
+                <button class="modal-close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="subscription-form" id="subscriptionForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan" class="form-label">Selected Plan</label>
+                        <input type="text" id="plan" name="plan" class="form-input" readonly>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
