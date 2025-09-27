@@ -179,7 +179,13 @@ function openModal(planName) {
     const planInput = document.getElementById('plan');
     
     // Store the element that triggered the modal for focus return
-    modal.dataset.returnFocus = document.activeElement.id || 'body';
+    const activeElement = document.activeElement;
+    if (activeElement && activeElement.id) {
+        modal.dataset.returnFocus = activeElement.id;
+    } else {
+        modal.dataset.returnFocus = '';
+        modal.returnFocusElement = activeElement;
+    }
     
     // Set modal title and plan based on the selected plan
     const planData = {
@@ -231,11 +237,14 @@ function closeModal() {
     
     // Restore focus to the element that opened the modal
     const returnFocusId = modal.dataset.returnFocus;
-    if (returnFocusId && returnFocusId !== 'body') {
+    if (returnFocusId) {
         const returnElement = document.getElementById(returnFocusId);
         if (returnElement) {
             returnElement.focus();
         }
+    } else if (modal.returnFocusElement && modal.returnFocusElement.focus) {
+        modal.returnFocusElement.focus();
+        delete modal.returnFocusElement;
     }
     
     // Restore body scroll
